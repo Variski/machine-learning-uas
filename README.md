@@ -19,29 +19,54 @@ Repositori ini berisi kode Python lengkap untuk artikel ilmiah, mulai dari ekspl
 - menyetel **threshold keputusan** dari probabilitas *out-of-fold* data latih agar **recall ≥ 0,90**, karena dalam skrining pasien sakit yang dinyatakan sehat (*false negative*) paling berbahaya;
 - membandingkan kedua model pada **split, fold, dan pra-pemrosesan yang sama**.
 
-## Struktur
+## Pembagian Tugas
+
+| Nama | NPM | Peran | Folder / file utama |
+|---|---|---|---|
+| Defina Aulia Salsabila | 23081010280 | Perancang Eksperimen & Pengelola Data | `docs/`, `data/` |
+| Deva Helal Eka Variski | 23081010313 | Programmer Model & Pipeline Python | `src/`, `main.py`, `notebooks/` |
+| Cantika Berliana Rahmasari | 23081010245 | Penguji & Evaluator | `tests/`, `results/` |
+| Maulidya Khairina Balqis | 23081010276 | Penulis Artikel Ilmiah | `artikel/` |
+
+Laporan refleksi individu setiap anggota disimpan di `laporan_refleksi/`.
+
+## Struktur Repositori
 
 ```
 machine-learning-uas/
-├── data/heart.csv                 # Heart Failure Prediction Dataset (918 pasien)
-├── src/
-│   ├── config.py                  # seed, rasio split, target recall, grid hyperparameter
-│   ├── data.py                    # memuat, membersihkan (0 → NaN), split 80:20
-│   ├── eda.py                     # ringkasan data, Cramér's V, rank-biserial
-│   ├── preprocessing.py           # pipeline imputasi, one-hot, scaling + model
-│   ├── knn_scratch.py             # K-NN tanpa pustaka (hanya NumPy)
-│   ├── modeling.py                # grid search, prediksi out-of-fold, pemilihan threshold
-│   ├── evaluation.py              # metrik, uji McNemar
-│   ├── analysis.py                # repeated CV, overfitting, FN, bias, aturan pohon, PCA
-│   └── plots.py                   # seluruh grafik artikel
-├── main.py                        # menjalankan semua eksperimen → results/
-├── make_article_figures.py        # grafik ukuran satu kolom untuk artikel
-├── notebooks/prediksi_penyakit_jantung.ipynb   # versi langkah demi langkah + penjelasan
-├── build_notebook.py              # membuat ulang notebook di atas
-├── tests/test_pipeline.py         # 19 pengujian otomatis
-├── results/                       # keluaran (tabel CSV, grafik PNG, ringkasan)
+├── docs/                          # [Defina] perencanaan eksperimen
+│   ├── rancangan_eksperimen.md    #   skema split, metrik, hyperparameter, skenario S1–S4
+│   ├── dataset.md                 #   sumber, lisensi, deskripsi fitur, etika data
+│   └── catatan_eda.md             #   temuan eksplorasi data
+├── data/                          # [Defina] dataset + instruksi unduh
+│   └── heart.csv
+├── src/                           # [Deva] kode program
+│   ├── config.py                  #   seed, rasio split, target recall, grid hyperparameter
+│   ├── data.py                    #   memuat, membersihkan (0 → NaN), split 80:20
+│   ├── eda.py                     #   ringkasan data, Cramér's V, rank-biserial
+│   ├── preprocessing.py           #   pipeline imputasi, one-hot, scaling + model
+│   ├── knn_scratch.py             #   K-NN tanpa pustaka (hanya NumPy)
+│   ├── modeling.py                #   grid search, prediksi out-of-fold, pemilihan threshold
+│   ├── evaluation.py              #   metrik, uji McNemar
+│   ├── analysis.py                #   repeated CV, overfitting, FN, bias, aturan pohon, PCA
+│   └── plots.py                   #   grafik hasil
+├── main.py                        # [Deva] menjalankan seluruh eksperimen → results/
+├── make_article_figures.py        # [Deva] grafik ukuran satu kolom untuk artikel
+├── notebooks/                     # [Deva] notebook Colab langkah demi langkah
+│   └── prediksi_penyakit_jantung.ipynb
+├── build_notebook.py              # [Deva] membuat ulang notebook
+├── tests/                         # [Cantika] 19 pengujian otomatis
+│   └── test_pipeline.py
+├── results/                       # [Cantika] hasil evaluasi: tabel, grafik, ringkasan
+│   ├── ringkasan_hasil.md
+│   ├── tables/
+│   └── figures/
+├── artikel/                       # [Balqis] naskah artikel SANTIKA (.docx/.pdf)
+├── laporan_refleksi/              # [Semua] laporan refleksi individu
 └── requirements.txt
 ```
+
+Setiap folder punya `README.md` yang menjelaskan isi dan file yang perlu dilengkapi.
 
 ## Cara menjalankan
 
