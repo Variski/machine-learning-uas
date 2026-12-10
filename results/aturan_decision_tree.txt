@@ -1,0 +1,52 @@
+|--- ST_Slope_Up <= 0.50
+|   |--- ChestPainType_ASY <= 0.50
+|   |   |--- MaxHR <= 136.50
+|   |   |   |--- ExerciseAngina_N <= 0.50
+|   |   |   |   |--- weights: [2.00, 29.00] class: 1
+|   |   |   |--- ExerciseAngina_N >  0.50
+|   |   |   |   |--- weights: [7.00, 16.00] class: 1
+|   |   |--- MaxHR >  136.50
+|   |   |   |--- Cholesterol <= 253.00
+|   |   |   |   |--- RestingBP <= 126.50
+|   |   |   |   |   |--- weights: [15.00, 5.00] class: 0
+|   |   |   |   |--- RestingBP >  126.50
+|   |   |   |   |   |--- weights: [11.00, 12.00] class: 1
+|   |   |   |--- Cholesterol >  253.00
+|   |   |   |   |--- weights: [9.00, 15.00] class: 1
+|   |--- ChestPainType_ASY >  0.50
+|   |   |--- Sex_M <= 0.50
+|   |   |   |--- Oldpeak <= 1.30
+|   |   |   |   |--- weights: [9.00, 14.00] class: 1
+|   |   |   |--- Oldpeak >  1.30
+|   |   |   |   |--- weights: [3.00, 17.00] class: 1
+|   |   |--- Sex_M >  0.50
+|   |   |   |--- Oldpeak <= 0.15
+|   |   |   |   |--- weights: [0.00, 59.00] class: 1
+|   |   |   |--- Oldpeak >  0.15
+|   |   |   |   |--- Oldpeak <= 0.85
+|   |   |   |   |   |--- weights: [6.00, 14.00] class: 1
+|   |   |   |   |--- Oldpeak >  0.85
+|   |   |   |   |   |--- RestingBP <= 116.50
+|   |   |   |   |   |   |--- weights: [4.00, 18.00] class: 1
+|   |   |   |   |   |--- RestingBP >  116.50
+|   |   |   |   |   |   |--- weights: [5.00, 151.00] class: 1
+|--- ST_Slope_Up >  0.50
+|   |--- ChestPainType_ASY <= 0.50
+|   |   |--- Age <= 56.50
+|   |   |   |--- Oldpeak <= 0.45
+|   |   |   |   |--- weights: [139.00, 0.00] class: 0
+|   |   |   |--- Oldpeak >  0.45
+|   |   |   |   |--- weights: [18.00, 2.00] class: 0
+|   |   |--- Age >  56.50
+|   |   |   |--- Age <= 60.50
+|   |   |   |   |--- weights: [14.00, 6.00] class: 0
+|   |   |   |--- Age >  60.50
+|   |   |   |   |--- weights: [27.00, 4.00] class: 0
+|   |--- ChestPainType_ASY >  0.50
+|   |   |--- Oldpeak <= 0.45
+|   |   |   |--- MaxHR <= 151.50
+|   |   |   |   |--- weights: [34.00, 4.00] class: 0
+|   |   |   |--- MaxHR >  151.50
+|   |   |   |   |--- weights: [17.00, 15.00] class: 0
+|   |   |--- Oldpeak >  0.45
+|   |   |   |--- weights: [8.00, 25.00] class: 1

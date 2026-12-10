@@ -1,0 +1,12 @@
+fitur,jenis,ukuran,nilai
+ST_Slope,kategorikal/biner,Cramér's V,0.6226642132252813
+ChestPainType,kategorikal/biner,Cramér's V,0.5403815716169053
+ExerciseAngina,kategorikal/biner,Cramér's V,0.49428199182426835
+Oldpeak,numerik,rank-biserial |r|,0.470289994238525
+MaxHR,numerik,rank-biserial |r|,0.47003552909544843
+Age,numerik,rank-biserial |r|,0.33611004417130785
+Sex,kategorikal/biner,Cramér's V,0.3054449159631407
+FastingBS,kategorikal/biner,Cramér's V,0.2672911861102981
+RestingBP,numerik,rank-biserial |r|,0.13397796699860498
+Cholesterol,numerik,rank-biserial |r|,0.13280754825698637
+RestingECG,kategorikal/biner,Cramér's V,0.10912341027519352

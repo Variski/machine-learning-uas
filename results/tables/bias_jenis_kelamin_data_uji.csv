@@ -1,0 +1,5 @@
+kelompok,n,n_sakit,recall,precision,FN,skenario
+F,38,6,1.0,0.4,0,S2 · DT · disetel
+M,146,96,0.8854166666666666,0.8762886597938144,11,S2 · DT · disetel
+F,38,6,0.8333333333333334,0.7142857142857143,1,S4 · K-NN · disetel
+M,146,96,0.9479166666666666,0.91,5,S4 · K-NN · disetel

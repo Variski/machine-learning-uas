@@ -1,0 +1,535 @@
+{
+  "eda": {
+    "n_pasien": 918,
+    "n_fitur": 11,
+    "n_sakit": 508,
+    "pct_sakit": 0.5533769063180828,
+    "n_duplikat": 0,
+    "n_missing_asli": 0,
+    "cholesterol_nol": 172,
+    "restingbp_nol": 1,
+    "pct_sakit_chol_nol": 0.8837209302325582,
+    "pct_sakit_chol_ada": 0.4772117962466488,
+    "pct_laki": 0.789760348583878,
+    "pct_sakit_laki": 0.6317241379310344,
+    "pct_sakit_perempuan": 0.25906735751295334
+  },
+  "split": {
+    "n_latih": 734,
+    "n_uji": 184,
+    "uji_sakit": 102,
+    "uji_normal": 82,
+    "n_fitur_setelah_prapemrosesan": 20
+  },
+  "tuning": [
+    {
+      "model": "Decision Tree",
+      "parameter_terbaik": "{'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 20}",
+      "pr_auc_validasi": 0.906163222836897,
+      "pr_auc_validasi_std": 0.02666095954203102,
+      "pr_auc_latih": 0.9420633234354577,
+      "kombinasi_diuji": 36
+    },
+    {
+      "model": "K-NN",
+      "parameter_terbaik": "{'n_neighbors': 21, 'weights': 'distance'}",
+      "pr_auc_validasi": 0.9134841687215978,
+      "pr_auc_validasi_std": 0.033241511150778114,
+      "pr_auc_latih": 1.0,
+      "kombinasi_diuji": 30
+    }
+  ],
+  "verifikasi_knn": {
+    "semua_identik": true,
+    "selisih_proba_maks": 4.440892098500626e-16
+  },
+  "threshold": {
+    "Decision Tree": {
+      "threshold": 0.41,
+      "aturan": "recall>=target",
+      "n_proba_unik": 56,
+      "oof_recall_0.5": 0.8719211822660099,
+      "oof_precision_0.5": 0.855072463768116,
+      "oof_FN_0.5": 52,
+      "oof_recall_t": 0.9064039408866995,
+      "oof_precision_t": 0.8177777777777778,
+      "oof_FN_t": 38
+    },
+    "K-NN": {
+      "threshold": 0.46,
+      "aturan": "recall>=target",
+      "n_proba_unik": 612,
+      "oof_recall_0.5": 0.8817733990147784,
+      "oof_precision_0.5": 0.8483412322274881,
+      "oof_FN_0.5": 48,
+      "oof_recall_t": 0.9014778325123153,
+      "oof_precision_t": 0.8413793103448276,
+      "oof_FN_t": 40
+    }
+  },
+  "uji": {
+    "S1 · DT · 0,50": {
+      "threshold": 0.5,
+      "recall": 0.8725490196078431,
+      "precision": 0.8240740740740741,
+      "specificity": 0.7682926829268293,
+      "f1": 0.8476190476190476,
+      "f2": 0.8624031007751938,
+      "accuracy": 0.8260869565217391,
+      "roc_auc": 0.9043519846963175,
+      "pr_auc": 0.9046203301538142,
+      "TP": 89,
+      "FN": 13,
+      "FP": 19,
+      "TN": 63
+    },
+    "S2 · DT · disetel": {
+      "threshold": 0.41,
+      "recall": 0.8921568627450981,
+      "precision": 0.8125,
+      "specificity": 0.7439024390243902,
+      "f1": 0.8504672897196262,
+      "f2": 0.875,
+      "accuracy": 0.8260869565217391,
+      "roc_auc": 0.9043519846963175,
+      "pr_auc": 0.9046203301538142,
+      "TP": 91,
+      "FN": 11,
+      "FP": 21,
+      "TN": 61
+    },
+    "S3 · K-NN · 0,50": {
+      "threshold": 0.5,
+      "recall": 0.9117647058823529,
+      "precision": 0.9117647058823529,
+      "specificity": 0.8902439024390244,
+      "f1": 0.9117647058823529,
+      "f2": 0.9117647058823529,
+      "accuracy": 0.9021739130434783,
+      "roc_auc": 0.9372309899569584,
+      "pr_auc": 0.933195539438469,
+      "TP": 93,
+      "FN": 9,
+      "FP": 9,
+      "TN": 73
+    },
+    "S4 · K-NN · disetel": {
+      "threshold": 0.46,
+      "recall": 0.9411764705882353,
+      "precision": 0.897196261682243,
+      "specificity": 0.8658536585365854,
+      "f1": 0.9186602870813397,
+      "f2": 0.9320388349514563,
+      "accuracy": 0.907608695652174,
+      "roc_auc": 0.9372309899569584,
+      "pr_auc": 0.933195539438469,
+      "TP": 96,
+      "FN": 6,
+      "FP": 11,
+      "TN": 71
+    }
+  },
+  "mcnemar": {
+    "S1 vs S2 (efek threshold DT)": {
+      "b_A_benar_B_salah": 2,
+      "c_A_salah_B_benar": 2,
+      "p_exact": 1.0,
+      "chi2_cc": 0.25,
+      "p_chi2_cc": 0.6170750774519739
+    },
+    "S3 vs S4 (efek threshold K-NN)": {
+      "b_A_benar_B_salah": 2,
+      "c_A_salah_B_benar": 3,
+      "p_exact": 1.0,
+      "chi2_cc": 0.0,
+      "p_chi2_cc": 1.0
+    },
+    "S2 vs S4 (DT vs K-NN)": {
+      "b_A_benar_B_salah": 6,
+      "c_A_salah_B_benar": 21,
+      "p_exact": 0.005924612283706665,
+      "chi2_cc": 7.2592592592592595,
+      "p_chi2_cc": 0.007053637888068591
+    }
+  },
+  "overfitting": [
+    {
+      "model": "Decision Tree",
+      "pr_auc_latih_insample": 0.9427567713085729,
+      "pr_auc_validasi_cv": 0.906163222836897,
+      "pr_auc_uji": 0.9046203301538142
+    },
+    {
+      "model": "K-NN",
+      "pr_auc_latih_insample": 1.0,
+      "pr_auc_validasi_cv": 0.9134841687215978,
+      "pr_auc_uji": 0.933195539438469
+    }
+  ],
+  "kesalahan": {
+    "FN_S2": 11,
+    "FN_S4": 6,
+    "FN_keduanya": 3,
+    "FN_hanya_DT": 8,
+    "FN_hanya_KNN": 3
+  },
+  "bias_uji": [
+    {
+      "kelompok": "F",
+      "n": 38,
+      "n_sakit": 6,
+      "recall": 1.0,
+      "precision": 0.4,
+      "FN": 0,
+      "skenario": "S2 · DT · disetel"
+    },
+    {
+      "kelompok": "M",
+      "n": 146,
+      "n_sakit": 96,
+      "recall": 0.8854166666666666,
+      "precision": 0.8762886597938144,
+      "FN": 11,
+      "skenario": "S2 · DT · disetel"
+    },
+    {
+      "kelompok": "F",
+      "n": 38,
+      "n_sakit": 6,
+      "recall": 0.8333333333333334,
+      "precision": 0.7142857142857143,
+      "FN": 1,
+      "skenario": "S4 · K-NN · disetel"
+    },
+    {
+      "kelompok": "M",
+      "n": 146,
+      "n_sakit": 96,
+      "recall": 0.9479166666666666,
+      "precision": 0.91,
+      "FN": 5,
+      "skenario": "S4 · K-NN · disetel"
+    }
+  ],
+  "feature_importance": [
+    {
+      "fitur": "ST_Slope",
+      "importance": 0.579195172466972
+    },
+    {
+      "fitur": "ChestPainType",
+      "importance": 0.17970927565958703
+    },
+    {
+      "fitur": "Oldpeak",
+      "importance": 0.09132354073067621
+    },
+    {
+      "fitur": "MaxHR",
+      "importance": 0.05087751642906645
+    },
+    {
+      "fitur": "Age",
+      "importance": 0.03866646317419675
+    },
+    {
+      "fitur": "Sex",
+      "importance": 0.028281728652590946
+    },
+    {
+      "fitur": "RestingBP",
+      "importance": 0.016574454190541495
+    },
+    {
+      "fitur": "ExerciseAngina",
+      "importance": 0.00967023678158145
+    },
+    {
+      "fitur": "Cholesterol",
+      "importance": 0.005701611914787602
+    },
+    {
+      "fitur": "FastingBS",
+      "importance": 0.0
+    },
+    {
+      "fitur": "RestingECG",
+      "importance": 0.0
+    }
+  ],
+  "eksperimen_chol_missing": [
+    {
+      "model": "Decision Tree + indikator data hilang",
+      "parameter": "{'criterion': 'gini', 'max_depth': 4, 'min_samples_leaf': 20}",
+      "pr_auc_validasi": 0.8984576817534073,
+      "threshold": 0.42,
+      "recall": 0.8333333333333334,
+      "precision": 0.7798165137614679,
+      "specificity": 0.7073170731707317,
+      "f1": 0.8056872037914692,
+      "f2": 0.8220502901353965,
+      "accuracy": 0.7771739130434783,
+      "roc_auc": 0.8867168818747011,
+      "pr_auc": 0.882617664022122,
+      "TP": 85,
+      "FN": 17,
+      "FP": 24,
+      "TN": 58
+    },
+    {
+      "model": "Decision Tree (utama)",
+      "parameter": "{'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 20}",
+      "pr_auc_validasi": 0.906163222836897,
+      "threshold": 0.41,
+      "recall": 0.8921568627450981,
+      "precision": 0.8125,
+      "specificity": 0.7439024390243902,
+      "f1": 0.8504672897196262,
+      "f2": 0.875,
+      "accuracy": 0.8260869565217391,
+      "roc_auc": 0.9043519846963175,
+      "pr_auc": 0.9046203301538142,
+      "TP": 91,
+      "FN": 11,
+      "FP": 21,
+      "TN": 61
+    },
+    {
+      "model": "K-NN + indikator data hilang",
+      "parameter": "{'n_neighbors': 19, 'weights': 'distance'}",
+      "pr_auc_validasi": 0.9171741777017715,
+      "threshold": 0.46,
+      "recall": 0.9509803921568627,
+      "precision": 0.8981481481481481,
+      "specificity": 0.8658536585365854,
+      "f1": 0.9238095238095239,
+      "f2": 0.939922480620155,
+      "accuracy": 0.9130434782608695,
+      "roc_auc": 0.9365734098517455,
+      "pr_auc": 0.9256748385771776,
+      "TP": 97,
+      "FN": 5,
+      "FP": 11,
+      "TN": 71
+    },
+    {
+      "model": "K-NN (utama)",
+      "parameter": "{'n_neighbors': 21, 'weights': 'distance'}",
+      "pr_auc_validasi": 0.9134841687215978,
+      "threshold": 0.46,
+      "recall": 0.9411764705882353,
+      "precision": 0.897196261682243,
+      "specificity": 0.8658536585365854,
+      "f1": 0.9186602870813397,
+      "f2": 0.9320388349514563,
+      "accuracy": 0.907608695652174,
+      "roc_auc": 0.9372309899569584,
+      "pr_auc": 0.933195539438469,
+      "TP": 96,
+      "FN": 6,
+      "FP": 11,
+      "TN": 71
+    }
+  ],
+  "pca": [
+    {
+      "komponen": "2",
+      "varians_dijelaskan": 0.40223178223480194,
+      "pr_auc_cv": 0.8397856172649213,
+      "pr_auc_std": 0.020320521934864368,
+      "waktu_cv_detik": 0.09146552099991823
+    },
+    {
+      "komponen": "3",
+      "varians_dijelaskan": 0.5261063161214498,
+      "pr_auc_cv": 0.8743376722782481,
+      "pr_auc_std": 0.027555188631492745,
+      "waktu_cv_detik": 0.08980132700003196
+    },
+    {
+      "komponen": "5",
+      "varians_dijelaskan": 0.7229912633267424,
+      "pr_auc_cv": 0.8895480362108973,
+      "pr_auc_std": 0.029181176809100682,
+      "waktu_cv_detik": 0.08827164299998458
+    },
+    {
+      "komponen": "8",
+      "varians_dijelaskan": 0.8491593164331055,
+      "pr_auc_cv": 0.9119424322427474,
+      "pr_auc_std": 0.031667517473696505,
+      "waktu_cv_detik": 0.08965805599996202
+    },
+    {
+      "komponen": "10",
+      "varians_dijelaskan": 0.916434121301383,
+      "pr_auc_cv": 0.9037414893120828,
+      "pr_auc_std": 0.04315354423625034,
+      "waktu_cv_detik": 0.08921756399990954
+    },
+    {
+      "komponen": "12",
+      "varians_dijelaskan": 0.963287036760574,
+      "pr_auc_cv": 0.9008058603950821,
+      "pr_auc_std": 0.041258214984192354,
+      "waktu_cv_detik": 0.08801928599996245
+    },
+    {
+      "komponen": "15",
+      "varians_dijelaskan": 1.0,
+      "pr_auc_cv": 0.9134841687215978,
+      "pr_auc_std": 0.033241511150778114,
+      "waktu_cv_detik": 0.09002525300002162
+    },
+    {
+      "komponen": "20",
+      "varians_dijelaskan": 1.0,
+      "pr_auc_cv": 0.9134841687215978,
+      "pr_auc_std": 0.033241511150778114,
+      "waktu_cv_detik": 0.0895142050000004
+    },
+    {
+      "komponen": "tanpa PCA (20)",
+      "varians_dijelaskan": NaN,
+      "pr_auc_cv": 0.9134841687215978,
+      "pr_auc_std": 0.033241511150778114,
+      "waktu_cv_detik": 0.08958344899997428
+    }
+  ],
+  "repeated_cv": [
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "0,50",
+      "threshold": "0.5 ± 0.0",
+      "recall": "0.877 ± 0.029",
+      "precision": "0.833 ± 0.029",
+      "specificity": "0.78 ± 0.048",
+      "f2": "0.867 ± 0.021",
+      "accuracy": "0.834 ± 0.02",
+      "pr_auc": "0.892 ± 0.033",
+      "FN": "12.52 ± 2.931"
+    },
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "disetel",
+      "threshold": "0.41 ± 0.061",
+      "recall": "0.911 ± 0.03",
+      "precision": "0.807 ± 0.03",
+      "specificity": "0.727 ± 0.055",
+      "f2": "0.888 ± 0.023",
+      "accuracy": "0.829 ± 0.025",
+      "pr_auc": "0.892 ± 0.033",
+      "FN": "9.0 ± 3.041"
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "0,50",
+      "threshold": "0.5 ± 0.0",
+      "recall": "0.891 ± 0.033",
+      "precision": "0.858 ± 0.026",
+      "specificity": "0.817 ± 0.04",
+      "f2": "0.884 ± 0.026",
+      "accuracy": "0.858 ± 0.023",
+      "pr_auc": "0.912 ± 0.026",
+      "FN": "11.12 ± 3.407"
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "disetel",
+      "threshold": "0.472 ± 0.021",
+      "recall": "0.903 ± 0.036",
+      "precision": "0.851 ± 0.027",
+      "specificity": "0.803 ± 0.043",
+      "f2": "0.892 ± 0.028",
+      "accuracy": "0.858 ± 0.022",
+      "pr_auc": "0.912 ± 0.026",
+      "FN": "9.88 ± 3.678"
+    }
+  ],
+  "bias_repeated_cv": [
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "0,50",
+      "kelompok": "F",
+      "n": 965,
+      "n_sakit": 250,
+      "recall": 0.804,
+      "precision": 0.5598885793871866,
+      "FN": 49
+    },
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "0,50",
+      "kelompok": "M",
+      "n": 3625,
+      "n_sakit": 2290,
+      "recall": 0.8847161572052402,
+      "precision": 0.8740293356341674,
+      "FN": 264
+    },
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "disetel",
+      "kelompok": "F",
+      "n": 965,
+      "n_sakit": 250,
+      "recall": 0.84,
+      "precision": 0.5210918114143921,
+      "FN": 40
+    },
+    {
+      "model": "Decision Tree",
+      "threshold_mode": "disetel",
+      "kelompok": "M",
+      "n": 3625,
+      "n_sakit": 2290,
+      "recall": 0.9192139737991266,
+      "precision": 0.8518818292189397,
+      "FN": 185
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "0,50",
+      "kelompok": "F",
+      "n": 965,
+      "n_sakit": 250,
+      "recall": 0.768,
+      "precision": 0.676056338028169,
+      "FN": 58
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "0,50",
+      "kelompok": "M",
+      "n": 3625,
+      "n_sakit": 2290,
+      "recall": 0.9039301310043668,
+      "precision": 0.8793542905692439,
+      "FN": 220
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "disetel",
+      "kelompok": "F",
+      "n": 965,
+      "n_sakit": 250,
+      "recall": 0.792,
+      "precision": 0.6644295302013423,
+      "FN": 52
+    },
+    {
+      "model": "K-NN",
+      "threshold_mode": "disetel",
+      "kelompok": "M",
+      "n": 3625,
+      "n_sakit": 2290,
+      "recall": 0.9148471615720524,
+      "precision": 0.8736447039199333,
+      "FN": 195
+    }
+  ],
+  "repeated_cv_pct_fold_capai_target": {
+    "Decision Tree": 0.68,
+    "K-NN": 0.6
+  }
+}
