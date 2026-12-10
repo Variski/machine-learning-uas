@@ -25,7 +25,7 @@ Repositori ini berisi kode Python lengkap untuk artikel ilmiah, mulai dari ekspl
 |---|---|---|---|
 | Defina Aulia Salsabila | 23081010280 | Perancang Eksperimen & Pengelola Data | `docs/`, `program/data/` |
 | Deva Helal Eka Variski | 23081010313 | Programmer Model & Pipeline Python | `program/` (`src/`, `main.py`, `notebooks/`) |
-| Cantika Berliana Rahmasari | 23081010245 | Penguji & Evaluator | `program/tests/`, `program/results/` |
+| Cantika Berliana Rahmasari | 23081010245 | Penguji & Evaluator | `evaluasi/`, `program/tests/` |
 | Maulidya Khairina Balqis | 23081010276 | Penulis Artikel Ilmiah | `artikel/` |
 
 Laporan refleksi individu setiap anggota disimpan di `laporan_refleksi/`.
@@ -60,6 +60,7 @@ machine-learning-uas/
 │   │   └── figures/
 │   └── requirements.txt
 ├── docs/                              # [Defina] perencanaan eksperimen
+├── evaluasi/                          # [Cantika] laporan pengujian & catatan evaluasi
 ├── artikel/                           # [Balqis] naskah artikel SANTIKA (.docx/.pdf)
 └── laporan_refleksi/                  # [Semua] laporan refleksi individu
 ```
