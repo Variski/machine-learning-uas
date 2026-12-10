@@ -12,7 +12,7 @@ Atau dengan Kaggle CLI (perlu API token di `~/.kaggle/kaggle.json`):
 
 ```bash
 pip install kaggle
-kaggle datasets download -d fedesoriano/heart-failure-prediction -p data --unzip
+kaggle datasets download -d fedesoriano/heart-failure-prediction -p data --unzip   # dari folder program/
 ```
 
-Lisensi: lihat bagian **License** di halaman Kaggle. Rinciannya didokumentasikan di `docs/dataset.md`.
+Lisensi: lihat bagian **License** di halaman Kaggle. Rinciannya didokumentasikan di `docs/dataset.md` (di folder utama repositori).

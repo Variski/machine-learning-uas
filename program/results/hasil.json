@@ -337,63 +337,63 @@
       "varians_dijelaskan": 0.40223178223480194,
       "pr_auc_cv": 0.8397856172649213,
       "pr_auc_std": 0.020320521934864368,
-      "waktu_cv_detik": 0.09146552099991823
+      "waktu_cv_detik": 0.100950859000001
     },
     {
       "komponen": "3",
       "varians_dijelaskan": 0.5261063161214498,
       "pr_auc_cv": 0.8743376722782481,
       "pr_auc_std": 0.027555188631492745,
-      "waktu_cv_detik": 0.08980132700003196
+      "waktu_cv_detik": 0.11537830900000046
     },
     {
       "komponen": "5",
       "varians_dijelaskan": 0.7229912633267424,
       "pr_auc_cv": 0.8895480362108973,
       "pr_auc_std": 0.029181176809100682,
-      "waktu_cv_detik": 0.08827164299998458
+      "waktu_cv_detik": 0.1280743479999984
     },
     {
       "komponen": "8",
       "varians_dijelaskan": 0.8491593164331055,
       "pr_auc_cv": 0.9119424322427474,
       "pr_auc_std": 0.031667517473696505,
-      "waktu_cv_detik": 0.08965805599996202
+      "waktu_cv_detik": 0.08843193399999905
     },
     {
       "komponen": "10",
       "varians_dijelaskan": 0.916434121301383,
       "pr_auc_cv": 0.9037414893120828,
       "pr_auc_std": 0.04315354423625034,
-      "waktu_cv_detik": 0.08921756399990954
+      "waktu_cv_detik": 0.08840100199999767
     },
     {
       "komponen": "12",
       "varians_dijelaskan": 0.963287036760574,
       "pr_auc_cv": 0.9008058603950821,
       "pr_auc_std": 0.041258214984192354,
-      "waktu_cv_detik": 0.08801928599996245
+      "waktu_cv_detik": 0.088167078000005
     },
     {
       "komponen": "15",
       "varians_dijelaskan": 1.0,
       "pr_auc_cv": 0.9134841687215978,
       "pr_auc_std": 0.033241511150778114,
-      "waktu_cv_detik": 0.09002525300002162
+      "waktu_cv_detik": 0.08725375000000213
     },
     {
       "komponen": "20",
       "varians_dijelaskan": 1.0,
       "pr_auc_cv": 0.9134841687215978,
       "pr_auc_std": 0.033241511150778114,
-      "waktu_cv_detik": 0.0895142050000004
+      "waktu_cv_detik": 0.08772147699999522
     },
     {
       "komponen": "tanpa PCA (20)",
       "varians_dijelaskan": NaN,
       "pr_auc_cv": 0.9134841687215978,
       "pr_auc_std": 0.033241511150778114,
-      "waktu_cv_detik": 0.08958344899997428
+      "waktu_cv_detik": 0.09044900399999989
     }
   ],
   "repeated_cv": [

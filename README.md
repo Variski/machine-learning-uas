@@ -23,9 +23,9 @@ Repositori ini berisi kode Python lengkap untuk artikel ilmiah, mulai dari ekspl
 
 | Nama | NPM | Peran | Folder / file utama |
 |---|---|---|---|
-| Defina Aulia Salsabila | 23081010280 | Perancang Eksperimen & Pengelola Data | `docs/`, `data/` |
-| Deva Helal Eka Variski | 23081010313 | Programmer Model & Pipeline Python | `src/`, `main.py`, `notebooks/` |
-| Cantika Berliana Rahmasari | 23081010245 | Penguji & Evaluator | `tests/`, `results/` |
+| Defina Aulia Salsabila | 23081010280 | Perancang Eksperimen & Pengelola Data | `docs/`, `program/data/` |
+| Deva Helal Eka Variski | 23081010313 | Programmer Model & Pipeline Python | `program/` (`src/`, `main.py`, `notebooks/`) |
+| Cantika Berliana Rahmasari | 23081010245 | Penguji & Evaluator | `program/tests/`, `program/results/` |
 | Maulidya Khairina Balqis | 23081010276 | Penulis Artikel Ilmiah | `artikel/` |
 
 Laporan refleksi individu setiap anggota disimpan di `laporan_refleksi/`.
@@ -34,36 +34,34 @@ Laporan refleksi individu setiap anggota disimpan di `laporan_refleksi/`.
 
 ```
 machine-learning-uas/
-├── docs/                          # [Defina] perencanaan eksperimen
-│   ├── rancangan_eksperimen.md    #   skema split, metrik, hyperparameter, skenario S1–S4
-│   ├── dataset.md                 #   sumber, lisensi, deskripsi fitur, etika data
-│   └── catatan_eda.md             #   temuan eksplorasi data
-├── data/                          # [Defina] dataset + instruksi unduh
-│   └── heart.csv
-├── src/                           # [Deva] kode program
-│   ├── config.py                  #   seed, rasio split, target recall, grid hyperparameter
-│   ├── data.py                    #   memuat, membersihkan (0 → NaN), split 80:20
-│   ├── eda.py                     #   ringkasan data, Cramér's V, rank-biserial
-│   ├── preprocessing.py           #   pipeline imputasi, one-hot, scaling + model
-│   ├── knn_scratch.py             #   K-NN tanpa pustaka (hanya NumPy)
-│   ├── modeling.py                #   grid search, prediksi out-of-fold, pemilihan threshold
-│   ├── evaluation.py              #   metrik, uji McNemar
-│   ├── analysis.py                #   repeated CV, overfitting, FN, bias, aturan pohon, PCA
-│   └── plots.py                   #   grafik hasil
-├── main.py                        # [Deva] menjalankan seluruh eksperimen → results/
-├── make_article_figures.py        # [Deva] grafik ukuran satu kolom untuk artikel
-├── notebooks/                     # [Deva] notebook Colab langkah demi langkah
-│   └── prediksi_penyakit_jantung.ipynb
-├── build_notebook.py              # [Deva] membuat ulang notebook
-├── tests/                         # [Cantika] 19 pengujian otomatis
-│   └── test_pipeline.py
-├── results/                       # [Cantika] hasil evaluasi: tabel, grafik, ringkasan
-│   ├── ringkasan_hasil.md
-│   ├── tables/
-│   └── figures/
-├── artikel/                       # [Balqis] naskah artikel SANTIKA (.docx/.pdf)
-├── laporan_refleksi/              # [Semua] laporan refleksi individu
-└── requirements.txt
+├── program/                           # seluruh program Python + hasilnya
+│   ├── src/                           # [Deva] kode program
+│   │   ├── config.py                  #   seed, rasio split, target recall, grid hyperparameter
+│   │   ├── data.py                    #   memuat, membersihkan (0 → NaN), split 80:20
+│   │   ├── eda.py                     #   ringkasan data, Cramér's V, rank-biserial
+│   │   ├── preprocessing.py           #   pipeline imputasi, one-hot, scaling + model
+│   │   ├── knn_scratch.py             #   K-NN tanpa pustaka (hanya NumPy)
+│   │   ├── modeling.py                #   grid search, prediksi out-of-fold, pemilihan threshold
+│   │   ├── evaluation.py              #   metrik, uji McNemar
+│   │   ├── analysis.py                #   repeated CV, overfitting, FN, bias, aturan pohon, PCA
+│   │   └── plots.py                   #   grafik hasil
+│   ├── main.py                        # [Deva] menjalankan seluruh eksperimen → results/
+│   ├── make_article_figures.py        # [Deva] grafik ukuran satu kolom untuk artikel
+│   ├── notebooks/                     # [Deva] notebook Colab langkah demi langkah
+│   │   └── prediksi_penyakit_jantung.ipynb
+│   ├── build_notebook.py              # [Deva] membuat ulang notebook
+│   ├── data/                          # [Defina] dataset + instruksi unduh
+│   │   └── heart.csv
+│   ├── tests/                         # [Cantika] 19 pengujian otomatis
+│   │   └── test_pipeline.py
+│   ├── results/                       # [Cantika] hasil program: tabel, grafik, ringkasan
+│   │   ├── ringkasan_hasil.md
+│   │   ├── tables/
+│   │   └── figures/
+│   └── requirements.txt
+├── docs/                              # [Defina] perencanaan eksperimen
+├── artikel/                           # [Balqis] naskah artikel SANTIKA (.docx/.pdf)
+└── laporan_refleksi/                  # [Semua] laporan refleksi individu
 ```
 
 Setiap folder punya `README.md` yang menjelaskan isi dan file yang perlu dilengkapi.
@@ -73,18 +71,18 @@ Setiap folder punya `README.md` yang menjelaskan isi dan file yang perlu dilengk
 ### Lokal (Python ≥ 3.11)
 
 ```bash
-git clone https://github.com/Variski/machine-learning-uas.git && cd machine-learning-uas
+git clone https://github.com/Variski/machine-learning-uas.git && cd machine-learning-uas/program
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python main.py          # seluruh eksperimen, ± 1 menit
 pytest -q               # pengujian otomatis
 ```
 
-Hasil tersimpan di `results/`. Mulailah membaca dari **`results/ringkasan_hasil.md`**.
+Semua perintah dijalankan dari folder `program/`. Hasil tersimpan di `program/results/`. Mulailah membaca dari **`program/results/ringkasan_hasil.md`**.
 
 ### Google Colab
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Variski/machine-learning-uas/blob/main/notebooks/prediksi_penyakit_jantung.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Variski/machine-learning-uas/blob/main/program/notebooks/prediksi_penyakit_jantung.ipynb)
 
 1. Klik tombol di atas untuk membuka notebook di Colab.
 2. Pilih *Runtime → Run all*. Sel pertama otomatis meng-*clone* repositori ini dan memasang dependensi.
@@ -93,7 +91,7 @@ Hasil tersimpan di `results/`. Mulailah membaca dari **`results/ringkasan_hasil.
 
 - **Sumber:** fedesoriano (2021), *Heart Failure Prediction Dataset*, Kaggle: https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction
 - Gabungan 5 dataset UCI (Cleveland, Hungarian, Switzerland, Long Beach VA, Statlog), dengan 918 pasien, 11 fitur klinis, dan target `HeartDisease`.
-- **Lisensi:** lihat halaman Kaggle di atas. Salinan `data/heart.csv` disertakan agar program bisa langsung dijalankan.
+- **Lisensi:** lihat halaman Kaggle di atas. Salinan `program/data/heart.csv` disertakan agar program bisa langsung dijalankan.
 - Data sudah anonim (tidak ada identitas pasien).
 
 ## Alur eksperimen (sesuai Bab 3 artikel)
@@ -123,13 +121,13 @@ Ringkasan temuan:
 - K-NN lebih baik daripada DT pada data uji, dan perbedaannya **signifikan** (McNemar S2 vs S4: *p* = 0,006). Keunggulan DT terletak pada aturan keputusan yang dapat dibaca.
 - Model paling sering melewatkan pasien sakit dengan gejala atipikal (ST_Slope *Up*, tanpa nyeri dada ASY, tanpa angina saat olahraga). Recall pada pasien perempuan lebih rendah daripada laki-laki.
 
-Angka lengkap ada di `results/ringkasan_hasil.md` dan `results/tables/`. Grafik ukuran satu kolom untuk artikel dibuat dengan `python make_article_figures.py` (setelah `main.py`).
+Angka lengkap ada di `program/results/ringkasan_hasil.md` dan `program/results/tables/`. Grafik ukuran satu kolom untuk artikel dibuat dengan `python make_article_figures.py` (setelah `main.py`).
 
 ## Reprodusibilitas
 
 - Seed tetap `42` untuk split, fold, dan Decision Tree. K-NN deterministik.
 - Setelah split, data latih diurutkan menurut nomor baris asli CSV sebelum fold dibentuk. Dengan begitu, hasilnya identik dengan versi awal proyek (`heart-risk-dt-threshold`) yang dipakai pada presentasi progres.
-- Versi pustaka dikunci di `requirements.txt`. Versi scikit-learn yang berbeda dapat sedikit menggeser parameter terbaik, karena selisih PR-AUC antar-kombinasi teratas (±0,005) jauh lebih kecil dari std antar-fold (±0,03).
+- Versi pustaka dikunci di `program/requirements.txt`. Versi scikit-learn yang berbeda dapat sedikit menggeser parameter terbaik, karena selisih PR-AUC antar-kombinasi teratas (±0,005) jauh lebih kecil dari std antar-fold (±0,03).
 - `pytest -q` memeriksa ukuran data dan split, tidak adanya kebocoran imputasi, kesamaan K-NN buatan sendiri dengan `KNeighborsClassifier` (10 konfigurasi), serta logika pemilihan threshold dan McNemar.
 
 ## Penggunaan alat bantu AI

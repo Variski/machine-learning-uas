@@ -2,7 +2,7 @@
 
 **Penanggung jawab:** Cantika Berliana Rahmasari (23081010245) — Penguji & Evaluator
 
-Jalankan dari folder utama repositori:
+Jalankan dari folder `program/`:
 
 ```bash
 pytest -q

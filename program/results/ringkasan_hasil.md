@@ -74,9 +74,9 @@ Verifikasi K-NN buatan sendiri vs scikit-learn: semua prediksi identik = **True*
 
 ## Eksperimen PCA pada K-NN
 
-- 2: PR-AUC 0.8398 ± 0.0203, waktu 0.09 s
-- 3: PR-AUC 0.8743 ± 0.0276, waktu 0.09 s
-- 5: PR-AUC 0.8895 ± 0.0292, waktu 0.09 s
+- 2: PR-AUC 0.8398 ± 0.0203, waktu 0.10 s
+- 3: PR-AUC 0.8743 ± 0.0276, waktu 0.12 s
+- 5: PR-AUC 0.8895 ± 0.0292, waktu 0.13 s
 - 8: PR-AUC 0.9119 ± 0.0317, waktu 0.09 s
 - 10: PR-AUC 0.9037 ± 0.0432, waktu 0.09 s
 - 12: PR-AUC 0.9008 ± 0.0413, waktu 0.09 s

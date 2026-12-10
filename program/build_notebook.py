@@ -37,7 +37,7 @@ md("""
 
 **Google Colab:** jalankan sel berikut. Repositori akan di-*clone* otomatis dari `REPO_URL`.
 
-**Lokal (Jupyter):** jalankan notebook dari folder `notebooks/`; sel ini otomatis tidak melakukan apa-apa.
+**Lokal (Jupyter):** jalankan notebook dari folder `program/notebooks/`; sel ini otomatis pindah ke folder `program/`.
 """)
 code("""
 import os, sys
@@ -49,7 +49,7 @@ if "google.colab" in sys.modules:
             !unzip -q /content/machine-learning-uas.zip -d /content
         else:
             !git clone -q {REPO_URL}
-    os.chdir("/content/machine-learning-uas")
+    os.chdir("/content/machine-learning-uas/program")
     !pip install -q -r requirements.txt
 elif os.path.basename(os.getcwd()) == "notebooks":
     os.chdir("..")
