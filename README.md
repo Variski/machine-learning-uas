@@ -1,6 +1,17 @@
 # Prediksi Risiko Penyakit Jantung Menggunakan Decision Tree dengan Penyetelan Threshold Berorientasi Recall
 
-Final Project Machine Learning · Kelompok 4 (Defina, Deva, Cantika, Maulidya Khairina Balqis)
+Final Project Machine Learning · Kelompok 4
+
+## Anggota Kelompok
+
+| No | Nama | NPM |
+|---|---|---|
+| 1 | Deva Helal Eka Variski | 23081010313 |
+| 2 | Cantika Berliana Rahmasari | 23081010245 |
+| 3 | Maulidya Khairina Balqis | 23081010276 |
+| 4 | Defina Aulia Salsabila | 23081010280 |
+
+## Deskripsi
 
 Repositori ini berisi kode Python lengkap untuk artikel ilmiah, mulai dari eksplorasi data sampai analisis kesalahan dan bias. Proyek ini:
 
