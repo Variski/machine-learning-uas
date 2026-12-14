@@ -16,7 +16,7 @@
 | Item | Uji 1 (lingkungan cloud) | Uji 2 (laptop penguji) |
 |---|---|---|
 | Sistem operasi | Linux x86_64 (glibc 2.39) | Windows 11 (build 26300) |
-| CPU | 2 core | [isi] |
+| CPU | 2 core | Intel Core i5-13450HX, 10 core (16 thread) |
 | Python | 3.13.18 | 3.12.10 |
 | numpy / pandas / scikit-learn / scipy / matplotlib | 2.5.3 / 3.0.5 / 1.9.1 / 1.18.1 / 3.11.2 (sesuai `requirements.txt`) | 2.5.3 / 3.0.5 / 1.9.1 / 1.18.1 / 3.11.2 |
 
