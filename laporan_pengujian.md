@@ -72,13 +72,13 @@ Selisih probabilitas hanya akibat pembulatan bilangan pecahan, sehingga implemen
 
 | Item | Artikel | Uji 1 | Uji 2 |
 |---|---|---|---|
-| Parameter Decision Tree | entropy, depth 6, leaf 20 | ✅ sama | [isi] |
-| Parameter K-NN | k = 21, distance | ✅ sama | [isi] |
-| Threshold DT / K-NN | 0,41 / 0,46 | ✅ sama | [isi] |
-| Recall S1 / S2 | 0,873 / 0,892 | ✅ sama | [isi] |
-| Recall S3 / S4 | 0,912 / 0,941 | ✅ sama | [isi] |
-| McNemar S2 vs S4 (p) | 0,006 | ✅ sama | [isi] |
-| Recall DT disetel (repeated CV) | 0,911 ± 0,030 | ✅ sama | [isi] |
+| Parameter Decision Tree | entropy, depth 6, leaf 20 | ✅ sama | ✅ sama |
+| Parameter K-NN | k = 21, distance | ✅ sama | ✅ sama |
+| Threshold DT / K-NN | 0,41 / 0,46 | ✅ sama | ✅ sama |
+| Recall S1 / S2 | 0,873 / 0,892 | ✅ sama | ✅ sama |
+| Recall S3 / S4 | 0,912 / 0,941 | ✅ sama | ✅ sama |
+| McNemar S2 vs S4 (p) | 0,006 | ✅ sama | ✅ sama |
+| Recall DT disetel (repeated CV) | 0,911 ± 0,030 | ✅ sama | ✅ sama |
 
 Program dijalankan dua kali dari salinan bersih (tanpa folder `results/`) di lingkungan Uji 1, dan seluruh angka di `results/hasil.json` identik (kecuali waktu komputasi eksperimen PCA, yang memang bergantung pada mesin).
 
