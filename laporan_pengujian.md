@@ -53,7 +53,7 @@ Output Uji 1:
 
 | Item | Uji 1 | Uji 2 |
 |---|---|---|
-| Status | Selesai tanpa error, 9 tahap | [isi] |
+| Status | Selesai tanpa error, 9 tahap | Selesai tanpa error, 9 tahap |
 | Waktu | 49 detik | [isi] |
 | Keluaran | `results/ringkasan_hasil.md`, `results/hasil.json`, 22 tabel CSV, 12 grafik (+6 grafik artikel dari `make_article_figures.py`) | [isi] |
 
