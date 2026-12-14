@@ -55,7 +55,7 @@ Output Uji 1:
 |---|---|---|
 | Status | Selesai tanpa error, 9 tahap | Selesai tanpa error, 9 tahap |
 | Waktu | 49 detik | 73,9 detik |
-| Keluaran | `results/ringkasan_hasil.md`, `results/hasil.json`, 22 tabel CSV, 12 grafik (+6 grafik artikel dari `make_article_figures.py`) | [isi] |
+| Keluaran | `results/ringkasan_hasil.md`, `results/hasil.json`, 22 tabel CSV, 12 grafik (+6 grafik artikel dari `make_article_figures.py`) | ringkasan_hasil.md, hasil.json, 22 tabel CSV, 18 grafik |
 
 ## 5. Verifikasi K-NN Buatan Sendiri
 
