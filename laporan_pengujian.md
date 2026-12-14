@@ -15,10 +15,10 @@
 
 | Item | Uji 1 (lingkungan cloud) | Uji 2 (laptop penguji) |
 |---|---|---|
-| Sistem operasi | Linux x86_64 (glibc 2.39) | [isi, misalnya Windows 11] |
+| Sistem operasi | Linux x86_64 (glibc 2.39) | Windows 11 (build 26300) |
 | CPU | 2 core | [isi] |
-| Python | 3.13.18 | [isi: `python --version`] |
-| numpy / pandas / scikit-learn / scipy / matplotlib | 2.5.3 / 3.0.5 / 1.9.1 / 1.18.1 / 3.11.2 (sesuai `requirements.txt`) | [isi] |
+| Python | 3.13.18 | 3.12.10 |
+| numpy / pandas / scikit-learn / scipy / matplotlib | 2.5.3 / 3.0.5 / 1.9.1 / 1.18.1 / 3.11.2 (sesuai `requirements.txt`) | 2.5.3 / 3.0.5 / 1.9.1 / 1.18.1 / 3.11.2 |
 
 Langkah yang dijalankan (dari folder `program/`):
 
